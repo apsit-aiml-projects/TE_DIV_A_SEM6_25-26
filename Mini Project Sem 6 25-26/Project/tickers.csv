@@ -1,0 +1,108 @@
+symbol,name,sector
+TCS.NS,Tata Consultancy Services,IT
+INFY.NS,Infosys,IT
+HDFCBANK.NS,HDFC Bank,Banking
+ICICIBANK.NS,ICICI Bank,Banking
+RELIANCE.NS,Reliance Industries,Energy
+ITC.NS,ITC,FMCG
+HINDUNILVR.NS,Hindustan Unilever,FMCG
+LT.NS,Larsen & Toubro,Infrastructure
+SBIN.NS,State Bank of India,Banking
+BHARTIARTL.NS,Bharti Airtel,Telecom
+AXISBANK.NS,Axis Bank,Banking
+ASIANPAINT.NS,Asian Paints,Chemicals
+MARUTI.NS,Maruti Suzuki,Auto
+SUNPHARMA.NS,Sun Pharma,Pharma
+TITAN.NS,Titan,Consumer
+ULTRACEMCO.NS,UltraTech Cement,Cement
+BAJFINANCE.NS,Bajaj Finance,NBFC
+WIPRO.NS,Wipro,IT
+HCLTECH.NS,HCL Tech,IT
+POWERGRID.NS,Power Grid,Utilities
+NESTLEIND.NS,Nestle India,FMCG
+ADANIPORTS.NS,Adani Ports,Infrastructure
+JSWSTEEL.NS,JSW Steel,Metals
+COALINDIA.NS,Coal India,Mining
+TATAMOTORS.NS,Tata Motors,Auto
+DRREDDY.NS,Dr Reddy,Pharma
+ONGC.NS,ONGC,Energy
+NTPC.NS,NTPC,Utilities
+GRASIM.NS,Grasim,Conglomerate
+INDUSINDBK.NS,IndusInd Bank,Banking
+TECHM.NS,Tech Mahindra,IT
+TATAELXSI.NS,Tata Elxsi,IT
+LTI.NS,LTIMindtree,IT
+MPHASIS.NS,Mphasis,IT
+DABUR.NS,Dabur,FMCG
+BRITANNIA.NS,Britannia,FMCG
+MARICO.NS,Marico,FMCG
+COLPAL.NS,Colgate Palmolive,FMCG
+KOTAKBANK.NS,Kotak Bank,Banking
+FEDERALBNK.NS,Federal Bank,Banking
+IDFCFIRSTB.NS,IDFC First Bank,Banking
+BANDHANBNK.NS,Bandhan Bank,Banking
+CHOLAFIN.NS,Cholamandalam Finance,NBFC
+M&M.NS,Mahindra & Mahindra,Auto
+BAJAJ-AUTO.NS,Bajaj Auto,Auto
+EICHERMOT.NS,Eicher Motors,Auto
+TVSMOTOR.NS,TVS Motor,Auto
+DIVISLAB.NS,Divis Labs,Pharma
+CIPLA.NS,Cipla,Pharma
+LUPIN.NS,Lupin,Pharma
+AUROPHARMA.NS,Aurobindo Pharma,Pharma
+GAIL.NS,GAIL,Energy
+IOC.NS,Indian Oil,Energy
+BPCL.NS,BPCL,Energy
+DLF.NS,DLF,Infrastructure
+GODREJPROP.NS,Godrej Properties,Infrastructure
+OBEROIRLTY.NS,Oberoi Realty,Infrastructure
+TATASTEEL.NS,Tata Steel,Metals
+HINDALCO.NS,Hindalco,Metals
+NMDC.NS,NMDC,Mining
+VEDL.NS,Vedanta,Mining
+POLYCAB.NS,Polycab India,Electricals
+HAVELLS.NS,Havells,Electricals
+KEI.NS,KEI Industries,Electricals
+TRENT.NS,Trent,Retail
+VMART.NS,V-Mart,Retail
+
+PIDILITIND.NS,Pidilite Industries,Chemicals
+BERGEPAINT.NS,Berger Paints,Chemicals
+SRF.NS,SRF,Chemicals
+AARTIIND.NS,Aarti Industries,Chemicals
+
+APOLLOHOSP.NS,Apollo Hospitals,Healthcare
+FORTIS.NS,Fortis Healthcare,Healthcare
+MAXHEALTH.NS,Max Healthcare,Healthcare
+
+ZOMATO.NS,Zomato,Consumer
+NYKAA.NS,Nykaa,Retail
+DMART.NS,Avenue Supermarts,Retail
+
+IRFC.NS,IRFC,Railways
+RVNL.NS,RVNL,Railways
+RAILTEL.NS,RailTel,Railways
+
+SIEMENS.NS,Siemens India,Electricals
+ABB.NS,ABB India,Electricals
+
+HAL.NS,Hindustan Aeronautics,Defence
+BEL.NS,Bharat Electronics,Defence
+BDL.NS,Bharat Dynamics,Defence
+
+INDIGO.NS,InterGlobe Aviation,Aviation
+SPICEJET.NS,SpiceJet,Aviation
+
+LICI.NS,LIC,Insurance
+HDFCLIFE.NS,HDFC Life,Insurance
+SBILIFE.NS,SBI Life,Insurance
+
+PAGEIND.NS,Page Industries,Consumer
+VBL.NS,Varun Beverages,FMCG
+UBL.NS,United Breweries,FMCG
+
+AMBUJACEM.NS,Ambuja Cement,Cement
+RAMCOCEM.NS,Ramco Cement,Cement
+
+ESCORTS.NS,Escorts Kubota,Auto
+ASHOKLEY.NS,Ashok Leyland,Auto

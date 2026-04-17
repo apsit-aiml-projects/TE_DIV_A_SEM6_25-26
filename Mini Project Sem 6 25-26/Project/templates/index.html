@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Data</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <style>
+      /* ===== SECTOR DROPDOWN ===== */
+      .sector-dropdown{
+        position:relative;
+        margin-bottom:16px;
+      }
+
+      .sector-toggle{
+        width:100%;
+        padding:12px 14px;
+        border-radius:14px;
+        border:1px solid rgba(255,255,255,0.08);
+        background:rgba(15,23,42,0.9);
+        color:#e5e7eb;
+        cursor:pointer;
+        font-size:14px;
+      }
+
+      .sector-menu{
+        display:none;
+        position:absolute;
+        width:100%;
+        max-height:220px;
+        overflow-y:auto;
+        background:#020617;
+        border:1px solid rgba(255,255,255,0.12);
+        border-radius:14px;
+        padding:10px;
+        margin-top:6px;
+        z-index:999;
+      }
+
+      .sector-menu label{
+        display:block;
+        font-size:13px;
+        margin-bottom:6px;
+        cursor:pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg-blobs">
+      <div class="blob blue"></div>
+      <div class="blob purple"></div>
+    </div>
+
+    <div class="container">
+      <div class="steps">
+        <span>Login</span>
+        <span class="active">Data</span>
+        <span>Dashboard</span>
+      </div>
+
+      <form id="goalForm" action="/success" method="POST">
+
+        <label>Total Investment Amount</label>
+        <input type="number" id="totalAmount" name="amount" required />
+
+        <label>Risk Tolerance</label>
+        <select name="risk">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>    
+        </select>
+
+        <label>Investment Duration</label>
+        <select name="years">
+          <option value="1">1 Year</option>
+          <option value="3" selected>3 Years</option>
+          <option value="5">5 Years</option>
+        </select>
+
+        <!-- ===== DROPDOWN SECTOR EXCLUSION ===== -->
+        <label>Exclude Sectors (Optional)</label>
+
+<div class="sector-dropdown">
+
+  <div class="sector-toggle" onclick="toggleSectorList()">
+    Select sectors to exclude ▾
+  </div>
+
+  <div id="sectorList" class="sector-grid">
+
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="IT"> IT</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Banking"> Banking</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="NBFC"> NBFC</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Energy"> Energy</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Utilities"> Utilities</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="FMCG"> FMCG</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Consumer"> Consumer</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Retail"> Retail</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Auto"> Auto</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Infrastructure"> Infrastructure</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Electricals"> Electricals</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Pharma"> Pharma</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Metals"> Metals</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Mining"> Mining</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Telecom"> Telecom</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Chemicals"> Chemicals</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Cement"> Cement</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Conglomerate"> Conglomerate</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Railways"> Railways</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Healthcare"> Healthcare</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Insurance"> Insurance</label>
+    <label class="sector-item"><input type="checkbox" name="exclude_sectors" value="Defence"> Defence</label>
+
+  </div>
+</div>
+
+        <p class="muted">
+          Choose any sectors you want excluded from the recommendation.
+        </p>
+
+        <button type="submit" class="primary">
+          Generate Plan
+        </button>
+
+      </form>
+    </div>
+
+    <script>
+      function toggleSectorMenu(){
+        const menu=document.getElementById("sectorMenu");
+        menu.style.display = (menu.style.display==="block") ? "none" : "block";
+      }
+
+      // close dropdown when clicking outside
+      document.addEventListener("click", function(e){
+        const menu=document.getElementById("sectorMenu");
+        const toggle=document.querySelector(".sector-toggle");
+
+        if(!menu.contains(e.target) && !toggle.contains(e.target)){
+          menu.style.display="none";
+        }
+      });
+    </script>
+<script>
+function toggleSectorList(){
+  const list = document.getElementById("sectorList");
+  list.style.display = (list.style.display === "block") ? "none" : "block";
+}
+</script>
+
+  </body>
+</html>

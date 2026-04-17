@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Investment Recommendation Results</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.container{
+  max-width:1300px !important;
+  width:100% !important;
+  margin:0 auto !important;
+  padding:40px !important;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:24px;
+  margin-top:20px;
+}
+
+.full-width{
+  grid-column:span 2;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+
+th,td{
+  padding:10px 8px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  font-size:14px;
+  text-align:left;
+}
+
+th{
+  opacity:0.7;
+  font-weight:normal;
+}
+
+.trust-score{
+  font-size:28px;
+  font-weight:700;
+  margin-top:10px;
+}
+
+.muted{
+  opacity:0.75;
+  font-size:13px;
+}
+
+.summary-box{
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blue"></div>
+  <div class="blob purple"></div>
+</div>
+
+<div class="container">
+
+<h1>Investment Recommendation Results</h1>
+
+<!-- SUMMARY -->
+<div class="card full-width">
+  <p><strong>Investment Amount:</strong> ₹{{ amount }}</p>
+  <p><strong>Investment Duration:</strong> {{ years }} Years</p>
+  <p><strong>Risk Level:</strong> {{ risk|capitalize }}</p>
+
+  <hr style="opacity:0.2; margin:14px 0;">
+
+  <p><strong>Trust Score:</strong></p>
+  <div class="trust-score">{{ portfolio_trust }}</div>
+
+  <p class="muted">
+    Based on historical stability, volatility and long-term performance.
+  </p>
+</div>
+
+<!-- ✅ NEW EXPLANATION BLOCK -->
+<div class="card full-width">
+  <h3>AI Portfolio Insight</h3>
+
+  <p style="line-height:1.7; font-size:14px; color:#e5e7eb;">
+    {{ explanation }}
+  </p>
+
+  <p class="muted" style="margin-top:10px;">
+    This explanation is generated based on risk preference, stock performance, and portfolio optimization logic.
+  </p>
+</div>
+
+<div class="dashboard">
+
+<!-- PORTFOLIO TABLE -->
+<div class="card">
+<h3>Suggested Diversified Portfolio</h3>
+
+<table>
+<tr>
+<th>Stock</th>
+<th>Expected Growth ({{ years }}Y)</th>
+<th>Allocation</th>
+<th>Shares</th>
+<th>Invested (₹)</th>
+</tr>
+
+{% for s in stocks %}
+{% if s.shares > 0 %}
+<tr>
+<td>{{ s.name }}</td>
+
+<td style="color: {{ '#22c55e' if s.projected_return >= 0 else '#ef4444' }}">
+  {{ s.projected_return }}%
+</td>
+
+<td>{{ s.allocation }}%</td>
+<td>{{ s.shares }}</td>
+<td>₹{{ s.invested_amount }}</td>
+</tr>
+{% endif %}
+{% endfor %}
+</table>
+
+<p class="muted">
+Allocation derived from trust score and risk tolerance.
+</p>
+</div>
+
+<!-- ALLOCATION CHART -->
+<div class="card">
+<h3>Portfolio Allocation</h3>
+<p class="muted">Distribution across selected stocks</p>
+
+<div style="max-width:340px;margin:auto;">
+  <canvas id="allocationChart"></canvas>
+</div>
+
+</div>
+
+<!-- EXPECTED RETURNS -->
+<div class="card full-width">
+<h3>Expected Returns</h3>
+<p>
+Projected Value after {{ years }} years:
+<strong>₹{{ expected_low }} – ₹{{ expected_high }}</strong>
+</p>
+<p class="muted">
+Estimates are based on historical trends and are not guaranteed future results.
+</p>
+</div>
+
+<!-- REMAINING CASH -->
+<div class="card full-width summary-box">
+<h3>Investment Summary</h3>
+<p><strong>Total Investment:</strong> ₹{{ amount }}</p>
+<p><strong>Invested Amount:</strong> ₹{{ total_invested }}</p>
+<p><strong>Unused Cash:</strong> ₹{{ remaining_cash }}</p>
+<p class="muted">
+Share quantities are rounded down to whole numbers; remaining cash is retained.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- DOUGHNUT CHART -->
+<script>
+const labels = [
+{% for s in stocks %}
+{% if s.shares > 0 %}
+"{{ s.name }}",
+{% endif %}
+{% endfor %}
+];
+
+const data = [
+{% for s in stocks %}
+{% if s.shares > 0 %}
+{{ s.allocation }},
+{% endif %}
+{% endfor %}
+];
+
+const investedAmounts = [
+{% for s in stocks %}
+{% if s.shares > 0 %}
+{{ s.invested_amount }},
+{% endif %}
+{% endfor %}
+];
+
+const ctx = document.getElementById("allocationChart").getContext("2d");
+
+const gradientColors = [
+"#6EE7FF",
+"#8B5CF6",
+"#22C55E",
+"#F59E0B",
+"#EF4444",
+"#14B8A6",
+"#EC4899",
+"#A3E635"
+];
+
+new Chart(ctx,{
+type:"doughnut",
+data:{
+labels:labels,
+datasets:[{
+data:data,
+backgroundColor:gradientColors,
+borderWidth:3,
+borderColor:"rgba(0,0,0,0.6)",
+hoverOffset:18
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:true,
+cutout:"55%",
+plugins:{
+legend:{
+position:"bottom",
+labels:{
+color:"#ffffff",
+usePointStyle:true,
+padding:20,
+font:{size:12}
+}
+},
+tooltip:{
+backgroundColor:"#111",
+titleColor:"#fff",
+bodyColor:"#fff",
+borderColor:"#333",
+borderWidth:1,
+callbacks:{
+label:function(context){
+const i=context.dataIndex;
+return labels[i] + "  •  " + data[i] + "%  •  ₹" + investedAmounts[i];
+}
+}
+}
+},
+animation:{
+animateRotate:true,
+animateScale:true,
+duration:1200,
+easing:"easeOutExpo"
+}
+}
+});
+</script>
+
+</body>
+</html>
